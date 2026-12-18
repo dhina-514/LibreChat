@@ -213,6 +213,7 @@ export * from './channels/slackDispatch';
 export * from './channels/applicationPolicy';
 export * from './channels/applicationAuthority';
 export * from './channels/runs';
+export * from './channels/provenance';
 export * from './channels/authority';
 export * from './channels/execution';
 export * from './channels/responses';

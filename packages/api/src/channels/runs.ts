@@ -64,6 +64,8 @@ export interface ChannelRunDependencies {
   artifacts?: ReturnType<typeof createChannelArtifactService>;
   /** Optional final metadata only; the caller checks live authority on both sides. */
   summarize?: (run: ChannelRunRecord, snapshot: ChannelRunSnapshot) => Promise<ChannelRunSummary>;
+  /** Marks a completed run's conversation with its Slack thread; never throws. */
+  stampProvenance?: (run: ChannelRunRecord) => Promise<void>;
 }
 
 const id = z
@@ -834,6 +836,8 @@ export function createChannelRunHandlers(deps: ChannelRunDependencies): ChannelR
           return;
         }
       }
+      if (result.snapshot.status === 'completed' && run.snapshot?.status !== 'completed')
+        await deps.stampProvenance?.(run);
       run = await deps.storage.saveSnapshot(
         channel.tenantId ?? '_',
         fence,

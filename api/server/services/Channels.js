@@ -2,6 +2,7 @@ const {
   createChannelHandlers,
   verifySlackChannelToken,
   createChannelRunHandlers,
+  createChannelProvenance,
   createChannelExecutionAdapter,
   createChannelResponseProjection,
   createChannelResponseRetirement,
@@ -29,6 +30,7 @@ const { getHeldCapabilities } = require('~/server/middleware/roles/capabilities'
 const { getStrategyFunctions } = require('~/server/services/Files/strategies');
 const db = require('~/models');
 const { storage, authority, responseCredentials, policy } = require('./ChannelAuthority');
+const { channelName } = require('./SlackWorkspaceAdmin');
 const {
   readBackgroundResponse,
   cancelBackgroundResponse,
@@ -97,6 +99,11 @@ const runs = createChannelRunHandlers({
   advance: execution.advance,
   summarize: summary.summarize,
   retireForAuthorityLoss: execution.retireForAuthorityLoss,
+  stampProvenance: createChannelProvenance({
+    stamp: db.stampConvoChannel,
+    channelName,
+    logError: (metadata) => logger.warn('[Channels] Slack mark failed', metadata),
+  }),
 });
 const cleanup = createChannelCleanupRuntime({
   storage,
