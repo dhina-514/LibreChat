@@ -14,6 +14,8 @@ interface ConvoLinkProps {
   isGenerating?: boolean;
   title: string | null;
   subtitle?: string;
+  /** Short context shown on the title's line, after it, such as where the chat came from. */
+  caption?: React.ReactNode;
   /** Lays the link out as the body of a workspace page row. */
   tile?: boolean;
   onRename: () => void;
@@ -53,6 +55,7 @@ const ConvoLink: React.FC<ConvoLinkProps> = ({
   isGenerating = false,
   title,
   subtitle,
+  caption,
   tile = false,
   onRename,
   isSmallScreen,
@@ -215,13 +218,14 @@ const ConvoLink: React.FC<ConvoLinkProps> = ({
           }
         >
           {children}
-          <span className="min-w-0 flex-1">
+          <span className={cn('min-w-0 flex-1', caption != null && 'flex items-center gap-2')}>
             <span
               ref={titleRef}
               className={cn(
                 isUnseen && !isGenerating && 'font-semibold',
                 tile && 'text-sm',
-                'relative block min-w-0 flex-1 overflow-hidden [text-align:start] whitespace-nowrap',
+                'relative block min-w-0 overflow-hidden [text-align:start] whitespace-nowrap',
+                caption == null && 'flex-1',
               )}
               onDoubleClick={(e) => {
                 if (isSmallScreen) {
@@ -245,6 +249,7 @@ const ConvoLink: React.FC<ConvoLinkProps> = ({
                 )}
               />
             </span>
+            {caption}
             {subtitle && (
               <span className="text-text-secondary mt-1 block truncate text-xs font-normal">
                 {subtitle}
