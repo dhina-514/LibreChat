@@ -139,7 +139,7 @@ export default function Manage({
               configured={first.configured}
               canManage={first.canManage}
               principalKey={principalKey}
-              busy={busy}
+              busy={locked}
               onReconnect={() => onInstall(current.workspaceId)}
               onRetired={() => go({ kind: 'list' })}
               onEditApp={() => go({ kind: 'app', id: current.workspaceId, appId: current.appId })}
@@ -149,14 +149,14 @@ export default function Manage({
             <App
               appId={view.appId}
               principalKey={principalKey}
-              busy={busy}
+              busy={locked}
               onRemoved={() => go({ kind: 'list' })}
             />
           )}
           {view.kind === 'add' && first && (
             <Add
               principalKey={principalKey}
-              busy={busy}
+              busy={locked}
               used={new Set(workspaces.map((workspace) => workspace.appId))}
               onInstall={(appId) => onInstall(undefined, appId)}
               onEditApp={(appId) => go({ kind: 'app', appId })}
@@ -211,7 +211,7 @@ export default function Manage({
                               size="sm"
                               variant="outline"
                               className="shrink-0"
-                              disabled={busy}
+                              disabled={locked}
                               aria-label={localize('com_ui_slack_manage_named', {
                                 0: workspace.teamName,
                               })}
@@ -235,7 +235,7 @@ export default function Manage({
                       type="button"
                       variant="ghost"
                       className="self-start"
-                      disabled={busy}
+                      disabled={locked}
                       onClick={() => go({ kind: 'add' })}
                     >
                       <Plus className="size-4" aria-hidden="true" />
